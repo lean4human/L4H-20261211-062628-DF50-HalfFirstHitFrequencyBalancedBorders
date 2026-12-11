@@ -24,6 +24,30 @@
           "value": "猜想问，首次出现时一所占比例的期望是否足以判定该词的每个边界中零与一的个数相等。"
         }
       },
+      "review": {
+        "boundary_cases": "A hit is impossible before the whole pattern fits. The first possible hit is included, even for singleton patterns. A border can be the whole word. Empty borders are excluded by an explicit hypothesis.",
+        "correspondence": {
+          "conclusion": "The expected stopped proportion equals one half if and only if every nonempty prefix that is also a suffix contains exactly as many ones as zeros.",
+          "correspondence": "At each positive length the Lean filter enumerates exactly the first-hit cylinders. Each term is the stopped proportion multiplied by the cylinder probability. The sum equals one half precisely when the expected proportion equals one half.",
+          "definitions": "Definition Two dot Five and its two displayed equations specify the first ending position and the proportion of ones through that trial. Definitions Two dot Six and Three dot Two specify nonempty self-borders and their balance.",
+          "hypotheses": "The word has arbitrary positive length. The trials are independent and fair. The complete finite prefix up to the first hit is included, and the disjoint-block argument gives an almost surely finite stop.",
+          "reviewer": "site-review-W6qLcJSBmon2YbRwWrdbR9g4jbk5UpwPbv6ofgI8TAo",
+          "scope": "The source is the independent first-hit sentence of Conjecture Six dot One. Proposition Three dot Three of the same paper gives sufficiency. The separately recorded first sentence concerns the limiting avoidance frequency.",
+          "source_statement": "The second sentence of Conjecture Six dot One on page twenty of arXiv 2606.06655 version two repeats the preceding equivalence with the first-hit mean substituted for the limiting avoidance frequency."
+        },
+        "dependencies": "The target imports only Mathlib. Boolean list predicates encode words and factors. Unbiased independent trials are represented through their cylinder weights, and the bounded ratio has a summable expectation by almost-sure finiteness.",
+        "domains": "The outer domain consists of all nonempty Boolean lists. Finite Boolean functions generate the observed prefixes with true representing one. Prefix lengths are positive, and the expectation is real-valued.",
+        "evidence": {
+          "audit_sha256": "60f569a69bf6250a011bebdf7cd965ad52bad8eda09665cd712931018397911d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eccca531493df582c47093c74eb1d69811203d2351c5a1a9fa0e31a3fa44b6e1"
+        },
+        "nonvacuity": "Any nonempty pattern can appear immediately by matching the first block. The mixed word zero followed by one has just its full word as a nonempty border, and a one-bit word has an unbalanced full border.",
+        "preparer": "site-publication-ee689abf44cfb54978daf8780e9cd6d329aa0dd1",
+        "reviewer": "site-review-W6qLcJSBmon2YbRwWrdbR9g4jbk5UpwPbv6ofgI8TAo",
+        "source_sha256": "25d15066f1383b64ea2a6e7a1de3635bb672fbdea08cfd854fd750568446c6cd",
+        "target_digest": "a354cb329585cdec2f81ea6822cbbe44f56570c21d9c487899501d36fb11b2a6"
+      },
       "source": {
         "authors": [
           "Miklós Bóna",
@@ -36,7 +60,7 @@
         "revision": "ee689abf44cfb54978daf8780e9cd6d329aa0dd1",
         "sha256": "25d15066f1383b64ea2a6e7a1de3635bb672fbdea08cfd854fd750568446c6cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a354cb329585cdec2f81ea6822cbbe44f56570c21d9c487899501d36fb11b2a6"
     }
   }

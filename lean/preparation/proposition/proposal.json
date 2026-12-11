@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w\\in\\{0,1\\}^k$ for an integer $k\\ge 1$.",
+      "id": "word-domain",
+      "lean_fragment": "    ∀ w : List Bool, w ≠ [] →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(X_t)_{t\\ge 1}$ be independent Bernoulli random variables with $\\mathbb P(X_t=0)=\\mathbb P(X_t=1)=\\tfrac12$. Define the time of the first occurrence of $w$ and the expected proportion of ones through that time by\n$$\n\\tau^w=\\min\\{t\\ge k:(X_{t-k+1},\\ldots,X_t)=w\\},\\qquad\nq^w=\\mathbb E\\!\\left[\\frac{\\sum_{s=1}^{\\tau^w} X_s}{\\tau^w}\\right].\n$$",
+      "id": "first-occurrence",
+      "lean_fragment": "        (fun k : ℕ =>\n          let n := k + 1\n          let firstHits : Finset (Fin n → Bool) :=\n            Finset.univ.filter (fun bits =>\n              let u := List.ofFn bits\n              List.IsSuffix w u ∧ ¬ List.IsInfix w (u.take k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the expected proportion of ones through that time by\n$$\n\\tau^w=\\min\\{t\\ge k:(X_{t-k+1},\\ldots,X_t)=w\\},\\qquad\nq^w=\\mathbb E\\!\\left[\\frac{\\sum_{s=1}^{\\tau^w} X_s}{\\tau^w}\\right].\n$$",
+      "id": "stopped-proportion",
+      "lean_fragment": "      (HasSum\n        (fun k : ℕ =>\n          let n := k + 1\n          let firstHits : Finset (Fin n → Bool) :=\n            Finset.univ.filter (fun bits =>\n              let u := List.ofFn bits\n              List.IsSuffix w u ∧ ¬ List.IsInfix w (u.take k))\n          Finset.sum firstHits (fun bits =>\n            ((List.count true (List.ofFn bits) : ℝ) / (n : ℝ)) * (1 / 2 : ℝ) ^ n))\n        (1 / 2 : ℝ) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The length $k$ is arbitrary and positive. Each prefix observed at the first occurrence includes the whole occurrence of $w$. Disjoint blocks of length $k$ match $w$ independently with probability $2^{-k}$, so $\\tau^w$ is almost surely finite.",
+      "id": "almost-sure-finiteness",
+      "lean_fragment": "      (HasSum\n        (fun k : ℕ =>\n          let n := k + 1\n          let firstHits : Finset (Fin n → Bool) :=\n            Finset.univ.filter (fun bits =>\n              let u := List.ofFn bits\n              List.IsSuffix w u ∧ ¬ List.IsInfix w (u.take k))\n          Finset.sum firstHits (fun bits =>\n            ((List.count true (List.ofFn bits) : ℝ) / (n : ℝ)) * (1 / 2 : ℝ) ^ n))\n        (1 / 2 : ℝ) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B(w,w)$ be the set of all nonempty prefixes of $w$ that are also suffixes of $w$. This set includes $w$ itself. Write $|b|_1$ for the number of ones in $b$ and $|b|$ for its length.\n\nDoes the following equivalence hold for every nonempty binary word $w$?\n$$\nq^w=\\frac12\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall b\\in B(w,w),\\ 2|b|_1=|b|\\bigr).\n$$",
+      "id": "balanced-borders",
+      "lean_fragment": "        ∀ b : List Bool, b ≠ [] → List.IsPrefix b w → List.IsSuffix b w →\n          2 * List.count true b = b.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equivalence hold for every nonempty binary word $w$?\n$$\nq^w=\\frac12\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall b\\in B(w,w),\\ 2|b|_1=|b|\\bigr).\n$$",
+      "id": "equivalence",
+      "lean_fragment": "    ∀ w : List Bool, w ≠ [] →\n      (HasSum\n        (fun k : ℕ =>\n          let n := k + 1\n          let firstHits : Finset (Fin n → Bool) :=\n            Finset.univ.filter (fun bits =>\n              let u := List.ofFn bits\n              List.IsSuffix w u ∧ ¬ List.IsInfix w (u.take k))\n          Finset.sum firstHits (fun bits =>\n            ((List.count true (List.ofFn bits) : ℝ) / (n : ℝ)) * (1 / 2 : ℝ) ^ n))\n        (1 / 2 : ℝ) ↔\n        ∀ b : List Bool, b ≠ [] → List.IsPrefix b w → List.IsSuffix b w →\n          2 * List.count true b = b.length)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ee689abf44cfb54978daf8780e9cd6d329aa0dd1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement enumerates finite prefixes that end at their first hit, weights them by their fair coin probabilities, and retains both directions of the conjecture for every nonempty binary word.",
+      "credit": "Miklós Bóna, Balázs Maga and Jacob Richey posed the conjecture in the second sentence of Conjecture Six dot One. Their Proposition Three dot Three proves that balanced borders imply a mean proportion of one half.",
+      "motivation": "The paper asks whether an average taken at the first appearance of a binary pattern can detect balanced borders. For each sequence of trials, the proportion of ones is computed through its first hit before taking the expectation.",
+      "statement": "Let $w\\in\\{0,1\\}^k$ for an integer $k\\ge 1$. Let $(X_t)_{t\\ge 1}$ be independent Bernoulli random variables with $\\mathbb P(X_t=0)=\\mathbb P(X_t=1)=\\tfrac12$. Define the time of the first occurrence of $w$ and the expected proportion of ones through that time by\n$$\n\\tau^w=\\min\\{t\\ge k:(X_{t-k+1},\\ldots,X_t)=w\\},\\qquad\nq^w=\\mathbb E\\!\\left[\\frac{\\sum_{s=1}^{\\tau^w} X_s}{\\tau^w}\\right].\n$$\n\nLet $B(w,w)$ be the set of all nonempty prefixes of $w$ that are also suffixes of $w$. This set includes $w$ itself. Write $|b|_1$ for the number of ones in $b$ and $|b|$ for its length.\n\nDoes the following equivalence hold for every nonempty binary word $w$?\n$$\nq^w=\\frac12\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall b\\in B(w,w),\\ 2|b|_1=|b|\\bigr).\n$$",
+      "title": "Balanced borders and a mean proportion of one half at first occurrence"
+    },
+    "zh": {
+      "contribution": "Lean 枚举恰好在末位首次命中的有限前缀，按独立公平抛位的概率加权，并保留对每个非空二进制词的双向刻画。",
+      "credit": "Miklós Bóna、Balázs Maga 和 Jacob Richey 在猜想六点一第二句提出这一等价关系。他们的命题三点三证明边界全都平衡时该期望为二分之一。",
+      "motivation": "论文询问首次出现这一停止规则下的平均值能否识别模式词的全部边界是否平衡。对每条抛掷轨道，先计算截至首次出现时一所占的比例，再取期望。",
+      "statement": "对任意正整数 $k$，取二进制词 $w\\in\\{0,1\\}^k$。设 $(X_t)_{t\\ge 1}$ 是相互独立的伯努利随机变量，且 $\\mathbb P(X_t=0)=\\mathbb P(X_t=1)=\\tfrac12$。令 $\\tau^w$ 为 $w$ 首次出现的时刻，令 $q^w$ 为截至该时刻一所占比例的期望，即\n$$\n\\tau^w=\\min\\{t\\ge k:(X_{t-k+1},\\ldots,X_t)=w\\},\\qquad\nq^w=\\mathbb E\\!\\left[\\frac{\\sum_{s=1}^{\\tau^w} X_s}{\\tau^w}\\right].\n$$\n\n令 $B(w,w)$ 为 $w$ 的所有非空边界组成的集合。边界指同时是 $w$ 的前缀和后缀的词，包含 $w$ 自身。记 $|b|_1$ 为 $b$ 中一的个数，$|b|$ 为其长度。\n\n对每个非空二进制词 $w$，下列等价关系是否成立？\n$$\nq^w=\\frac12\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall b\\in B(w,w),\\ 2|b|_1=|b|\\bigr).\n$$",
+      "title": "首次出现时一所占比例的期望为二分之一与边界平衡"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062628-DF50-HalfFirstHitFrequencyBalancedBorders",
+  "review_scope": {
+    "boundary_cases": "A hit is impossible before the whole pattern fits. The first possible hit is included, even for singleton patterns. A border can be the whole word. Empty borders are excluded by an explicit hypothesis.",
+    "correspondence": {
+      "conclusion": "The expected stopped proportion equals one half if and only if every nonempty prefix that is also a suffix contains exactly as many ones as zeros.",
+      "correspondence": "At each positive length the Lean filter enumerates exactly the first-hit cylinders. Each term is the stopped proportion multiplied by the cylinder probability. The sum equals one half precisely when the expected proportion equals one half.",
+      "definitions": "Definition Two dot Five and its two displayed equations specify the first ending position and the proportion of ones through that trial. Definitions Two dot Six and Three dot Two specify nonempty self-borders and their balance.",
+      "hypotheses": "The word has arbitrary positive length. The trials are independent and fair. The complete finite prefix up to the first hit is included, and the disjoint-block argument gives an almost surely finite stop.",
+      "reviewer": "site-review-W6qLcJSBmon2YbRwWrdbR9g4jbk5UpwPbv6ofgI8TAo",
+      "scope": "The source is the independent first-hit sentence of Conjecture Six dot One. Proposition Three dot Three of the same paper gives sufficiency. The separately recorded first sentence concerns the limiting avoidance frequency.",
+      "source_statement": "The second sentence of Conjecture Six dot One on page twenty of arXiv 2606.06655 version two repeats the preceding equivalence with the first-hit mean substituted for the limiting avoidance frequency."
+    },
+    "dependencies": "The target imports only Mathlib. Boolean list predicates encode words and factors. Unbiased independent trials are represented through their cylinder weights, and the bounded ratio has a summable expectation by almost-sure finiteness.",
+    "domains": "The outer domain consists of all nonempty Boolean lists. Finite Boolean functions generate the observed prefixes with true representing one. Prefix lengths are positive, and the expectation is real-valued.",
+    "nonvacuity": "Any nonempty pattern can appear immediately by matching the first block. The mixed word zero followed by one has just its full word as a nonempty border, and a one-bit word has an unbalanced full border.",
+    "preparer": "site-publication-ee689abf44cfb54978daf8780e9cd6d329aa0dd1",
+    "reviewer": "site-review-W6qLcJSBmon2YbRwWrdbR9g4jbk5UpwPbv6ofgI8TAo",
+    "source_sha256": "25d15066f1383b64ea2a6e7a1de3635bb672fbdea08cfd854fd750568446c6cd",
+    "target_digest": "a354cb329585cdec2f81ea6822cbbe44f56570c21d9c487899501d36fb11b2a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miklós Bóna",
+      "Balázs Maga",
+      "Jacob Richey"
+    ],
+    "locator": "Second sentence of Conjecture Six dot One in Section Six on page twenty of version two",
+    "path": "README.md",
+    "prior_credit": "Miklós Bóna, Balázs Maga and Jacob Richey posed the equivalence. Their Proposition Three dot Three proves that balanced borders give an expected proportion of one half.",
+    "revision": "ee689abf44cfb54978daf8780e9cd6d329aa0dd1",
+    "sha256": "25d15066f1383b64ea2a6e7a1de3635bb672fbdea08cfd854fd750568446c6cd"
+  },
+  "source_digest": "25d15066f1383b64ea2a6e7a1de3635bb672fbdea08cfd854fd750568446c6cd",
+  "sources": {
+    "README.md": {
+      "sha256": "25d15066f1383b64ea2a6e7a1de3635bb672fbdea08cfd854fd750568446c6cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ w : List Bool, w ≠ [] →\n      (HasSum\n        (fun k : ℕ =>\n          let n := k + 1\n          let firstHits : Finset (Fin n → Bool) :=\n            Finset.univ.filter (fun bits =>\n              let u := List.ofFn bits\n              List.IsSuffix w u ∧ ¬ List.IsInfix w (u.take k))\n          Finset.sum firstHits (fun bits =>\n            ((List.count true (List.ofFn bits) : ℝ) / (n : ℝ)) * (1 / 2 : ℝ) ^ n))\n        (1 / 2 : ℝ) ↔\n        ∀ b : List Bool, b ≠ [] → List.IsPrefix b w → List.IsSuffix b w →\n          2 * List.count true b = b.length)\n",
+    "state": "preparing",
+    "target_digest": "a354cb329585cdec2f81ea6822cbbe44f56570c21d9c487899501d36fb11b2a6"
+  },
+  "target_id": "proposition"
+}
