@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062628-DF50-HalfFirstHitFrequencyBalancedBorders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w\\in\\{0,1\\}^k$ for an integer $k\\ge 1$. Let $(X_t)_{t\\ge 1}$ be independent Bernoulli random variables with $\\mathbb P(X_t=0)=\\mathbb P(X_t=1)=\\tfrac12$. Define the time of the first occurrence of $w$ and the expected proportion of ones through that time by\n$$\n\\tau^w=\\min\\{t\\ge k:(X_{t-k+1},\\ldots,X_t)=w\\},\\qquad\nq^w=\\mathbb E\\!\\left[\\frac{\\sum_{s=1}^{\\tau^w} X_s}{\\tau^w}\\right].\n$$\n\nLet $B(w,w)$ be the set of all nonempty prefixes of $w$ that are also suffixes of $w$. This set includes $w$ itself. Write $|b|_1$ for the number of ones in $b$ and $|b|$ for its length.\n\nDoes the following equivalence hold for every nonempty binary word $w$?\n$$\nq^w=\\frac12\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall b\\in B(w,w),\\ 2|b|_1=|b|\\bigr).\n$$",
+          "title": "Balanced borders and a mean proportion of one half at first occurrence",
+          "value": "The conjecture asks whether one expected proportion at the first occurrence determines if every border of the word has equal counts of zeros and ones."
+        },
+        "zh": {
+          "statement": "对任意正整数 $k$，取二进制词 $w\\in\\{0,1\\}^k$。设 $(X_t)_{t\\ge 1}$ 是相互独立的伯努利随机变量，且 $\\mathbb P(X_t=0)=\\mathbb P(X_t=1)=\\tfrac12$。令 $\\tau^w$ 为 $w$ 首次出现的时刻，令 $q^w$ 为截至该时刻一所占比例的期望，即\n$$\n\\tau^w=\\min\\{t\\ge k:(X_{t-k+1},\\ldots,X_t)=w\\},\\qquad\nq^w=\\mathbb E\\!\\left[\\frac{\\sum_{s=1}^{\\tau^w} X_s}{\\tau^w}\\right].\n$$\n\n令 $B(w,w)$ 为 $w$ 的所有非空边界组成的集合。边界指同时是 $w$ 的前缀和后缀的词，包含 $w$ 自身。记 $|b|_1$ 为 $b$ 中一的个数，$|b|$ 为其长度。\n\n对每个非空二进制词 $w$，下列等价关系是否成立？\n$$\nq^w=\\frac12\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall b\\in B(w,w),\\ 2|b|_1=|b|\\bigr).\n$$",
+          "title": "首次出现时一所占比例的期望为二分之一与边界平衡",
+          "value": "猜想问，首次出现时一所占比例的期望是否足以判定该词的每个边界中零与一的个数相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Miklós Bóna",
+          "Balázs Maga",
+          "Jacob Richey"
+        ],
+        "locator": "Second sentence of Conjecture Six dot One in Section Six on page twenty of version two",
+        "path": "README.md",
+        "prior_credit": "Miklós Bóna, Balázs Maga and Jacob Richey posed the equivalence. Their Proposition Three dot Three proves that balanced borders give an expected proportion of one half.",
+        "revision": "ee689abf44cfb54978daf8780e9cd6d329aa0dd1",
+        "sha256": "25d15066f1383b64ea2a6e7a1de3635bb672fbdea08cfd854fd750568446c6cd"
+      },
+      "state": "preparing",
+      "target_digest": "a354cb329585cdec2f81ea6822cbbe44f56570c21d9c487899501d36fb11b2a6"
+    }
+  }
 }
