@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list is excluded, and singleton words and constant words are included along with words of every other positive length.",
+      "clause": "word-domain",
+      "conclusion": "The same universally quantified word determines both the first-hit experiment and all the borders tested in the equivalence.",
+      "definitions": "A Boolean list represents a finite binary word by sending false to zero and true to one, with list length giving the word length.",
+      "dependencies": "The target uses Mathlib and the standard list representation. The outer word binder needs no additional probability-space assumption.",
+      "hypotheses": "The arbitrary positive length is encoded solely by the nonempty-list premise. No balance, occurrence, or limiting-frequency hypothesis is assumed on the pattern.",
+      "nonvacuity": "For every positive length there are binary words in the domain, including the word made entirely of zeros.",
+      "quantifiers": "For every positive integer word length, the source ranges over every binary word of that length. The Lean binder with its nonempty premise ranges over their union.",
+      "scope_and_credit": "The opening word convention on page three gives the scope of both original authors’ sentences. The present binder serves the second sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Before the pattern fits the suffix condition cannot hold. At the pattern length the earlier prefix is too short. Earlier overlapping occurrences are excluded by the same infix condition.",
+      "clause": "first-occurrence",
+      "conclusion": "A finite prefix passes the filter exactly when the stopping time given by the manuscript equals that prefix length.",
+      "definitions": "The suffix condition witnesses a copy ending at the current trial. The absence of an infix after dropping the final trial excludes every strictly earlier ending.",
+      "dependencies": "The condition uses the list suffix and contiguous infix predicates and a single prefix truncation. It needs no assumptions about borders.",
+      "hypotheses": "Complete patterns have positive length. The source uses independent fair trials, whose equal-length cylinder weights appear in the stopped-expectation term.",
+      "nonvacuity": "The prefix equal to the pattern is a first hit because the preceding shorter prefix cannot already contain that complete pattern.",
+      "quantifiers": "The first-hit condition is tested for each positive observed length and every binary prefix of that length. Fixed-length Boolean functions enumerate all such prefixes.",
+      "scope_and_credit": "This realizes Definition Two dot Five and Equation Two dot Five on page four. Requiring an ending index at least the pattern length makes explicit the valid range of the indexed block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at zero but the length is its successor, so there is no zero denominator. The hit and all trials preceding it are counted.",
+      "clause": "stopped-proportion",
+      "conclusion": "The expected proportion is the weighted sum of the on-prefix ratios. The HasSum assertion specifies that the sum equals the real number one half.",
+      "definitions": "The numerator counts true bits over the full stopped prefix. The denominator is its positive length. The product weights that ratio by the probability of the prefix.",
+      "dependencies": "The first-hit cylinders partition the almost surely stopping outcomes. Their weights and the bounded ratio justify the real series as an expectation.",
+      "hypotheses": "The independent unbiased trials give each individual prefix the same probability at a fixed length. The ratio lies between zero and one.",
+      "nonvacuity": "The prefix equal to the pattern contributes with positive probability. The count may be zero on a prefix, as the source definition permits.",
+      "quantifiers": "The sum runs over every positive ending length, with one contribution for every first-hit prefix of that length.",
+      "scope_and_credit": "Equation Two dot Six and the following line in Definition Two dot Five define the expectation of the ratio, with the denominator inside the expectation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A hit can cross a block boundary, so considering only whole blocks gives an upper bound on the probability of no occurrence.",
+      "clause": "almost-sure-finiteness",
+      "conclusion": "The probability of no hit by the end of a given number of disjoint blocks is at most the product of their failure probabilities, which tends to zero.",
+      "definitions": "A designated block matches the fixed pattern with probability one half raised to the word length. Trials in disjoint blocks give independent matching events.",
+      "dependencies": "The bounded ratio and the total cylinder mass give absolute convergence of its expectation series. HasSum expresses convergence to the specified value.",
+      "hypotheses": "Positive length makes the match probability strictly positive. Only the independent unbiased bit model in the statement is used.",
+      "nonvacuity": "Each block has a positive probability of matching, and the total probability of the finite first-hit cylinders is one.",
+      "quantifiers": "For every nonempty pattern, consider successive disjoint blocks of the pattern length and all finite first-hit outcomes.",
+      "scope_and_credit": "The frozen manuscript derives almost-sure finiteness without any extra restriction on the pattern. Definition Two dot Five on page four specifies the fair-trial model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The word itself satisfies the two incidence tests, including when its length is one. The empty list is excluded even though it is a prefix and suffix.",
+      "clause": "balanced-borders",
+      "conclusion": "The right side requires that each qualifying border have equal counts of zeros and ones, including the full word.",
+      "definitions": "A border is a nonempty prefix and suffix of the same word. Balance means twice the number of true bits equals the list length.",
+      "dependencies": "List prefix and suffix implement the same-word specialization of Equation Two dot Nine. The count of true implements the source count of ones.",
+      "hypotheses": "A candidate list becomes subject to the equality only after nonemptiness, prefix membership, and suffix membership have been imposed.",
+      "nonvacuity": "The full word ensures at least one border is tested. The mixed word zero followed by one satisfies the border condition.",
+      "quantifiers": "For each fixed nonempty word, the inner quantifier ranges over all Boolean lists that are nonempty and satisfy both border predicates.",
+      "scope_and_credit": "Definitions Two dot Six and Three dot Two give the border and balance meanings used in the equivalence posed by Bóna, Maga and Richey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each side uses the same word, therefore a singleton has its own nonempty full border tested and its first hit still has a positive ending length.",
+      "clause": "equivalence",
+      "conclusion": "Both implications are present. The first-hit mean of one half should force every border to be balanced, and balanced borders should force that mean.",
+      "definitions": "The left side is the first-hit mean defined by the positive-length cylinder sum, and the right side is the balance condition on all nonempty self-borders.",
+      "dependencies": "The asserted correspondence uses the first-hit cylinder partition and source border definition. The target consists of the sum equality and the border condition within one biconditional.",
+      "hypotheses": "The left side has the independent fair-trial model built into its weights. The only restriction on the word is nonemptiness, and each tested border satisfies the two incidence conditions.",
+      "nonvacuity": "Nonempty words and their full borders exist. Proposition Three dot Three supplies a class of words with both sides true, including the mixed pair.",
+      "quantifiers": "For every nonempty binary word, the biconditional is asserted between one expectation equality and a universal condition on that word’s borders.",
+      "scope_and_credit": "The origin is the second sentence of Conjecture Six dot One on page twenty. Proposition Three dot Three gives the implication from balanced borders to a mean of one half.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eccca531493df582c47093c74eb1d69811203d2351c5a1a9fa0e31a3fa44b6e1",
+  "repository": "lean4human/L4H-20261211-062628-DF50-HalfFirstHitFrequencyBalancedBorders",
+  "reviewer_operation": "site-review-W6qLcJSBmon2YbRwWrdbR9g4jbk5UpwPbv6ofgI8TAo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete requested claim is the second sentence of Conjecture Six dot One, read with the preceding sentence for the two directions of the equivalence. The six clauses cover the universal nonempty-word domain, the first-hit event, the expectation of its inclusive stopped proportion, the almost sure finiteness in the fair trial model, every nonempty self-border including the word itself, and both directions. Definitions Two dot Five, Two dot Six, and Three dot Two fix the meaning of the terms. Proposition Three dot Three provides sufficiency, and the first sentence of the conjecture asks separately about the limiting avoidance frequency.",
+  "source_digest": "25d15066f1383b64ea2a6e7a1de3635bb672fbdea08cfd854fd750568446c6cd",
+  "target_id": "proposition"
+}
